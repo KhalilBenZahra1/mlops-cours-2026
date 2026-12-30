@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: scoring-batch
+  namespace: mlflow
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+  ttlSecondsAfterFinished: 1800
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: scoring-batch
+          image: localhost:5001/scoring-pipeline:1.2.0
+          workingDir: /batch
+          command: [python, -m, src.scoring_batch]
+          resources:
+            requests: {memory: 384Mi, cpu: 100m}
+            limits: {memory: 1400Mi, cpu: "1"}
+          envFrom:
+            - secretRef: {name: s3-credentials}
+          env:
+            - {name: MLFLOW_TRACKING_URI, value: "http://mlflow.mlflow.svc.cluster.local:5000"}
+            - {name: AWS_ENDPOINT_URL, value: "http://s3.storage.svc.cluster.local:8333"}
+            - {name: AWS_DEFAULT_REGION, value: us-east-1}
+            - {name: MLFLOW_DISABLE_TELEMETRY, value: "true"}
+            - {name: OPENBLAS_NUM_THREADS, value: "1"}
+            - {name: BUCKET, value: dvc-store}
+            - {name: PREFIX, value: m10/batch-scoring}
+            - {name: CHUNK_SIZE, value: "256"}
+          volumeMounts:
+            - {name: code, mountPath: /batch}
+      volumes:
+        - name: code
+          configMap:
+            name: scoring-batch
+            items:
+              - {key: scoring_batch.py, path: src/scoring_batch.py}
+              - {key: dataset_config.py, path: src/dataset_config.py}
+              - {key: __init__.py, path: src/__init__.py}
+              - {key: dataset.yaml, path: dataset.yaml}
+              - {key: scoring_contract.json, path: scoring_contract.json}
