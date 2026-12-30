@@ -1,0 +1,12 @@
+{
+  "api_threshold": 0.3182,
+  "api_version_model": "19",
+  "identical_decisions": 20,
+  "max_absolute_error": 5.983924511454575e-08,
+  "replay": true,
+  "jobs": [
+    "scoring-batch-2f942eaa32e0",
+    "scoring-batch-6adfebd0eabc",
+    "scoring-batch-fabbad139982"
+  ]
+}

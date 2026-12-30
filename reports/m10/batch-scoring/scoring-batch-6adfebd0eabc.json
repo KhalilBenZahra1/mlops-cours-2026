@@ -1,0 +1,35 @@
+{
+  "rows": 200,
+  "accepted": 199,
+  "rejected": 1,
+  "model_version": "19",
+  "threshold": 0.3182,
+  "prefix": "m10/batch-scoring/scoring-batch-6adfebd0eabc/replay",
+  "chunk_size": 256,
+  "seconds": 2.537218928002403,
+  "rows_per_second": 78.82646538407448,
+  "job": "scoring-batch-6adfebd0eabc",
+  "bucket": "dvc-store",
+  "input_sha256": "78d071c76c752dbe66e1c27ed41140a4c4f55a33ce5ae9540650ffae6cc4b4f2",
+  "business_sha256": "76454d1dd6cebe54dbde52bd51698cba0d4b9cb6a0c18b9dd03e80f66434323f",
+  "results": [
+    {
+      "row_id": "1",
+      "probability": "0.47145012546404047",
+      "decision": "1",
+      "model_version": "19"
+    },
+    {
+      "row_id": "2",
+      "probability": "0.24675384336448405",
+      "decision": "0",
+      "model_version": "19"
+    }
+  ],
+  "rejects": [
+    {
+      "row_id": "200",
+      "reason": "duration: type ou domaine"
+    }
+  ]
+}
